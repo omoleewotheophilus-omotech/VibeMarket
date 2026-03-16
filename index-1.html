@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VibeMarket — The Marketplace for Ready-Made Websites</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07070f;
+    --surface: #10101a;
+    --surface2: #161620;
+    --border: #1c1c2e;
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --accent: #e879f9;
+    --text: #ede9fe;
+    --muted: #7c7a96;
+    --success: #22c55e;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* BLOBS */
+  .blob { position: fixed; border-radius: 50%; filter: blur(130px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 700px; height: 700px; background: rgba(124,58,237,0.12); top: -300px; left: -200px; animation: bf 9s ease-in-out infinite; }
+  .blob-2 { width: 500px; height: 500px; background: rgba(232,121,249,0.07); bottom: -200px; right: -150px; animation: bf 11s ease-in-out infinite reverse; }
+  @keyframes bf { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-40px)} }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav { padding: 28px 0; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--purple-light), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    letter-spacing: -0.02em;
+  }
+  .nav-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
+
+  /* HERO */
+  .hero { padding: 110px 0 90px; text-align: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 100px; padding: 9px 22px;
+    font-size: 0.8rem; color: var(--purple-light); font-weight: 500;
+    margin-bottom: 36px; letter-spacing: 0.04em;
+    animation: fadeUp 0.7s ease both;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .grad {
+    background: linear-gradient(135deg, var(--purple-light) 0%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 56px;
+    font-weight: 300;
+    line-height: 1.75;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* STATS */
+  .stats { display: flex; justify-content: center; gap: 56px; margin-bottom: 80px; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.3s both; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--purple-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; margin-top: 4px; }
+
+  /* HOW IT WORKS */
+  .section { padding: 90px 0; }
+  .section-tag { text-align: center; font-size: 0.76rem; color: var(--purple-light); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-bottom: 14px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; text-align: center; letter-spacing: -0.025em; margin-bottom: 56px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .card:hover { border-color: rgba(124,58,237,0.35); transform: translateY(-5px); }
+  .card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(124,58,237,0.04),transparent 60%); pointer-events:none; }
+  .card-num { font-family: 'Syne', sans-serif; font-size: 0.72rem; color: var(--purple-light); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  .card-icon { font-size: 1.8rem; margin-bottom: 16px; }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media(max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .col-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+  }
+  .col-card-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .col-tag { font-size: 0.72rem; background: rgba(124,58,237,0.15); color: var(--purple-light); border-radius: 100px; padding: 4px 12px; font-weight: 600; letter-spacing: 0.06em; }
+  .benefit { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .benefit-icon { width: 28px; height: 28px; border-radius: 8px; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .benefit p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+  .benefit strong { color: var(--text); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* WAITLIST SECTION */
+  .waitlist-section { padding: 100px 0; }
+  .waitlist-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .waitlist-wrap::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .waitlist-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 100px; padding: 8px 20px;
+    font-size: 0.78rem; color: var(--purple-light); font-weight: 600;
+    margin-bottom: 28px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .waitlist-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 14px; }
+  .waitlist-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 40px; line-height: 1.7; }
+
+  /* FORM */
+  form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  label { font-size: 0.8rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  input, select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  input::placeholder { color: var(--muted); }
+  input:focus, select:focus {
+    border-color: rgba(124,58,237,0.5);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+  }
+  select { cursor: pointer; }
+  select option { background: var(--surface2); color: var(--text); }
+
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .role-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 500;
+  }
+  .role-btn:hover { border-color: rgba(124,58,237,0.4); color: var(--text); }
+  .role-btn.selected {
+    background: rgba(124,58,237,0.12);
+    border-color: var(--purple-light);
+    color: var(--purple-light);
+  }
+  .role-btn .role-icon { font-size: 1.4rem; display: block; margin-bottom: 6px; }
+
+  input[type="hidden"] { display: none; }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--purple) 0%, #9333ea 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 16px 24px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+    margin-top: 6px;
+    box-shadow: 0 8px 32px rgba(124,58,237,0.35);
+  }
+  .submit-btn:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,0.45); }
+  .submit-btn:active { transform: translateY(0); }
+  .form-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 24px;
+  }
+  .success-icon { font-size: 3rem; margin-bottom: 16px; }
+  .success-title { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+  .success-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+  /* COMING SOON BANNER */
+  .coming-soon {
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(232,121,249,0.05));
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-align: center;
+    margin: 48px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .coming-soon strong { color: var(--purple-light); font-weight: 600; }
+
+  /* FOOTER */
+  footer { padding: 40px 0; border-top: 1px solid var(--border); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; background: linear-gradient(135deg, var(--purple-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media(max-width: 640px) {
+    .hero { padding: 80px 0 60px; }
+    .waitlist-wrap { padding: 40px 24px; }
+    .stats { gap: 32px; }
+    .nav-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">VibeMarket</div>
+      <div class="nav-pill">
+        <span class="dot"></span>
+        Coming Soon
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🚀 Join the waitlist — launching very soon</div>
+    <h1>The Marketplace Where<br/><span class="grad">Websites Come Alive</span></h1>
+    <p class="hero-sub">Developers list their ready-made websites. Businesses find, use and subscribe to them instantly. No building from scratch. No hiring. Just plug in and go.</p>
+
+    <div class="stats">
+      <div>
+        <div class="stat-num">Free</div>
+        <div class="stat-lbl">First Month Trial</div>
+      </div>
+      <div>
+        <div class="stat-num">3 Tiers</div>
+        <div class="stat-lbl">Starter · Pro · Business</div>
+      </div>
+      <div>
+        <div class="stat-num">Global</div>
+        <div class="stat-lbl">Worldwide Access</div>
+      </div>
+      <div>
+        <div class="stat-num">85%</div>
+        <div class="stat-lbl">Goes To Developers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Simple For Everyone</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">Step 01</div>
+        <div class="card-icon">🏗️</div>
+        <h3>Developers List Their Work</h3>
+        <p>Built a website or digital product? List it on VibeMarket in 5 simple steps and start earning monthly recurring income.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Step 02</div>
+        <div class="card-icon">🔍</div>
+        <h3>Businesses Browse & Choose</h3>
+        <p>Companies find the perfect ready-made website for their needs. Filter by category, price, rating and more.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Step 03</div>
+        <div class="card-icon">⚡</div>
+        <h3>Use It Instantly</h3>
+        <p>First month completely free on your chosen website. After that, pay a simple monthly subscription. Or buy it outright.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FOR WHO -->
+<section class="section">
+  <div class="container">
+    <div class="section-tag">Who Is This For</div>
+    <h2 class="section-title">Built For Both Sides</h2>
+    <div class="two-col">
+      <div class="col-card">
+        <div class="col-card-title">👨‍💻 For Developers <span class="col-tag">Sellers</span></div>
+        <div class="benefit">
+          <div class="benefit-icon">💰</div>
+          <p><strong>Earn recurring monthly income</strong> from websites you already built</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📈</div>
+          <p><strong>Get real visibility</strong> — free listings bring you users fast</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🛒</div>
+          <p><strong>Sell outright</strong> if a buyer wants to own it completely</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🔒</div>
+          <p><strong>Keep 85%</strong> of every payment. We only take 15%</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🌍</div>
+          <p><strong>Global audience</strong> of businesses ready to subscribe</p>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="col-card-title">🏢 For Businesses <span class="col-tag">Buyers</span></div>
+        <div class="benefit">
+          <div class="benefit-icon">🎁</div>
+          <p><strong>One free month</strong> on any website when you sign up</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">⚡</div>
+          <p><strong>Use instantly</strong> — no hiring developers, no waiting months</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📦</div>
+          <p><strong>Starter, Pro or Business</strong> — choose the plan that fits you</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">✏️</div>
+          <p><strong>Buy outright and customize</strong> — one free revision included</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🔄</div>
+          <p><strong>Cancel anytime</strong> — no long term contracts or hidden fees</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- WAITLIST -->
+<section class="waitlist-section">
+  <div class="container">
+    <div class="waitlist-wrap">
+
+      <div class="waitlist-tag">✨ Early Access</div>
+      <h2 class="waitlist-title">Be First When We <span class="grad">Launch</span></h2>
+      <p class="waitlist-sub">Join the waitlist today. Whether you are a developer ready to list your work or a business looking for your next website — we want to hear from you first.</p>
+
+      <!-- FORM -->
+      <form id="waitlistForm" action="https://formspree.io/f/mjgaelaw" method="POST">
+
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" name="full_name" placeholder="e.g. John Adeyemi" required/>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required/>
+        </div>
+
+        <div class="form-group">
+          <label>I am joining as a...</label>
+          <input type="hidden" name="role" id="roleInput" required/>
+          <div class="role-grid">
+            <button type="button" class="role-btn" onclick="selectRole('Developer / Seller', this)">
+              <span class="role-icon">👨‍💻</span>
+              Developer / Seller
+            </button>
+            <button type="button" class="role-btn" onclick="selectRole('Business / Buyer', this)">
+              <span class="role-icon">🏢</span>
+              Business / Buyer
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" name="_subject" value="🚀 New VibeMarket Waitlist Signup!"/>
+        <input type="hidden" name="_replyto" value="omoleewotheophilus@gmail.com"/>
+
+        <button type="submit" class="submit-btn">Join the Waitlist →</button>
+        <p class="form-note">🔒 No spam ever. We will only contact you about your VibeMarket access.</p>
+      </form>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">You're on the list!</div>
+        <p class="success-sub">Thank you for joining the VibeMarket waitlist. We will reach out to you personally as soon as we launch. Get ready! 🚀</p>
+      </div>
+
+    </div>
+
+    <div class="coming-soon">
+      ⏳ VibeMarket is <strong>launching very soon</strong> — be one of the first to get access and lock in your founding spot before everyone else.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">VibeMarket</div>
+      <div class="footer-copy">© 2026 VibeMarket. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Role selection
+  function selectRole(role, el) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('roleInput').value = role;
+  }
+
+  // Form submission
+  const form = document.getElementById('waitlistForm');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Validate role selected
+    if (!document.getElementById('roleInput').value) {
+      alert('Please select whether you are a Developer or Business!');
+      return;
+    }
+
+    const btn = form.querySelector('.submit-btn');
+    btn.textContent = 'Joining...';
+    btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.textContent = 'Join the Waitlist →';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again!');
+      }
+    } catch (err) {
+      btn.textContent = 'Join the Waitlist →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again!');
+    }
+  });
+</script>
+</body>
+</html>
